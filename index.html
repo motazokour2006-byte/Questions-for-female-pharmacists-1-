@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>💊 امتحان مختبر الصيدلانيات 1</title>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--txt:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --pri:#0f766e;--pri-h:#115e59;--pri-soft:#ccfbf1;--pri-txt:#0f766e;
+  --ok:#15803d;--ok-bg:#dcfce7;--err:#b91c1c;--err-bg:#fee2e2;
+  --shadow:0 4px 16px rgba(15,23,42,.06);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1120;--card:#1e293b;--txt:#f1f5f9;--muted:#94a3b8;--border:#334155;
+    --pri:#2dd4bf;--pri-h:#5eead4;--pri-soft:rgba(45,212,191,.15);--pri-txt:#2dd4bf;
+    --ok:#4ade80;--ok-bg:rgba(74,222,128,.15);--err:#f87171;--err-bg:rgba(248,113,113,.15);
+    --shadow:0 4px 20px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  padding:calc(16px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  line-height:1.55;
+}
+.wrap{max-width:680px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+h1{font-size:1.35rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.lbl{font-weight:700;font-size:.92rem;margin:14px 0 8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1.5px solid var(--border);background:var(--card);color:var(--txt);
+  padding:8px 13px;border-radius:12px;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.chip.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri-txt)}
+.chip .cnt{font-size:.78rem;opacity:.8}
+.btn{
+  width:100%;border:none;border-radius:14px;padding:14px 18px;font-size:1rem;
+  font-weight:700;cursor:pointer;background:var(--pri);color:#fff;margin-top:16px;
+  transition:.15s;
+}
+@media(prefers-color-scheme:dark){.btn{color:#042f2e}}
+.btn:hover{background:var(--pri-h)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;border:1.5px solid var(--border);color:var(--txt);margin-top:10px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:.86rem;color:var(--muted)}
+.tag-new{background:var(--pri-soft);color:var(--pri-txt);font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;margin-right:6px}
+.prog{height:7px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.prog-fill{height:100%;background:var(--pri);width:0%;transition:width .25s}
+.q-txt{font-size:1.06rem;font-weight:700;margin:0 0 16px;direction:ltr;text-align:left}
+.opts{display:flex;flex-direction:column;gap:10px;direction:ltr}
+.opt{
+  text-align:left;border:1.5px solid var(--border);background:var(--card);color:var(--txt);
+  padding:12px 14px;border-radius:13px;font-size:.95rem;cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;transition:.15s;
+}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt .ltr{
+  min-width:26px;height:26px;border-radius:8px;background:var(--bg);border:1px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;
+}
+.opt.sel{border-color:var(--pri);background:var(--pri-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.opt.err{border-color:var(--err);background:var(--err-bg);color:var(--err);font-weight:600}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav .btn{margin-top:0}
+.score-box{text-align:center;padding:10px 0}
+.score-num{font-size:2.6rem;font-weight:800;color:var(--pri-txt);line-height:1.1}
+.score-pct{font-size:1.15rem;color:var(--muted);margin:4px 0 8px}
+.score-msg{font-size:1.15rem;font-weight:700}
+.rev-item{border-top:1px solid var(--border);padding:14px 0;direction:ltr;text-align:left}
+.rev-q{font-weight:700;margin-bottom:6px;font-size:.95rem}
+.rev-a{font-size:.88rem;padding:4px 8px;border-radius:8px;margin-top:4px}
+.rev-bad{background:var(--err-bg);color:var(--err)}
+.rev-good{background:var(--ok-bg);color:var(--ok)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="scr-home" class="card">
+    <h1>💊 امتحان مختبر الصيدلانيات 1</h1>
+    <p class="sub">اختار الفصول وعدد الأسئلة وابدأ</p>
+
+    <span class="lbl">الفصول المشمولة:</span>
+    <div id="ch-chips" class="chips"></div>
+
+    <span class="lbl">عدد الأسئلة: <span id="avail-lbl" style="color:var(--muted);font-weight:500"></span></span>
+    <div id="cnt-chips" class="chips"></div>
+
+    <span class="lbl">نمط التصحيح:</span>
+    <div id="mode-chips" class="chips">
+      <button type="button" class="chip on" data-mode="inst">تصحيح فوري</button>
+      <button type="button" class="chip" data-mode="end">امتحان (النتيجة بالآخر)</button>
+    </div>
+
+    <button id="btn-start" type="button" class="btn">ابدأ الامتحان</button>
+  </div>
+
+  <div id="scr-quiz" class="card hide">
+    <div class="top-bar">
+      <div><strong id="q-pos">سؤال 1 / 10</strong><span id="q-new" class="tag-new hide">جديد</span></div>
+      <div id="q-ch" style="direction:ltr"></div>
+    </div>
+    <div class="prog"><div id="prog-fill" class="prog-fill"></div></div>
+    <p id="q-txt" class="q-txt"></p>
+    <div id="opts" class="opts"></div>
+    <div class="nav">
+      <button id="btn-prev" type="button" class="btn btn-sec">السابق</button>
+      <button id="btn-next" type="button" class="btn">التالي</button>
+    </div>
+  </div>
+
+  <div id="scr-res" class="card hide">
+    <div class="score-box">
+      <div id="res-num" class="score-num">0 / 0</div>
+      <div id="res-pct" class="score-pct">0%</div>
+      <div id="res-msg" class="score-msg"></div>
+    </div>
+    <button id="btn-retry-err" type="button" class="btn hide">أعد الأسئلة الغلط (0)</button>
+    <button id="btn-restart" type="button" class="btn btn-sec">امتحان جديد</button>
+    <div id="rev-list" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<script>
+const D=[{"name": "Unit 1", "qs": [{"q": "Graduated cylinder is used to:", "o": ["heat liquids", "measure liquid volume", "filter solids", "weigh powders"], "a": 1}, {"q": "Beaker is used for:", "o": ["precise dilution", "titration", "stirring, mixing, heating", "vacuum filtration"], "a": 2}, {"q": "Beaker graduation marks give:", "o": ["precise volume", "estimated volume", "calibrated volume", "no volume"], "a": 1}, {"q": "Watch glass is NOT used for:", "o": ["evaporating liquid", "holding solids while weighing", "covering a beaker", "vacuum filtration"], "a": 3}, {"q": "A watch glass on a beaker:", "o": ["seals it completely", "stops dust but gas exchange still occurs", "condenses vapor", "heats contents"], "a": 1}, {"q": "Glass funnel function:", "o": ["channel liquid into small opening", "measure volume", "grind solids", "heat liquids"], "a": 0}, {"q": "Erlenmeyer flask is also called:", "o": ["volumetric flask", "filter flask", "conical/titration flask", "round-bottom flask"], "a": 2}, {"q": "Erlenmeyer tapered sides and narrow neck allow:", "o": ["vacuum", "swirling without spillage", "precise volume", "grinding"], "a": 1}, {"q": "Buchner flask is also called:", "o": ["titration flask", "conical flask", "pear flask", "vacuum/filter/suction flask"], "a": 3}, {"q": "Buchner flask is thick-walled to:", "o": ["hold more liquid", "withstand vacuum pressure difference", "resist acids", "keep heat"], "a": 1}, {"q": "Round-bottom flask is used for:", "o": ["heating/boiling, reactions, storing culture media", "precise dilution", "weighing", "filtering"], "a": 0}, {"q": "Volumetric flask is calibrated to contain:", "o": ["any volume", "precise volume at a particular temperature", "approximate volume", "only solids"], "a": 1}, {"q": "Volumetric flask shape:", "o": ["conical", "spherical", "pear-shaped with flat bottom", "cylindrical"], "a": 2}, {"q": "Pipette function:", "o": ["grind", "transport a measured volume of liquid", "heat", "weigh"], "a": 1}, {"q": "Glass rod function:", "o": ["stirrer and spreading liquids", "measuring", "filtering", "heating"], "a": 0}, {"q": "Filter paper separates:", "o": ["gases from gases", "fine substances from liquids or air", "acids from bases", "ions"], "a": 1}, {"q": "NOT a filter paper parameter:", "o": ["porosity", "particle retention", "color", "volumetric flow rate"], "a": 2}, {"q": "Spatula is a:", "o": ["glass tube", "broad flat flexible blade to mix, spread, lift", "heating device", "balance"], "a": 1}, {"q": "Mortar and pestle function:", "o": ["measure pH", "crush/grind solids to powder", "filter", "heat"], "a": 1}, {"q": "pH of a neutral solution:", "o": ["0", "14", "7.0", "1"], "a": 2}, {"q": "Solutions with pH below 7.0 are:", "o": ["basic", "acidic", "neutral", "alkaline"], "a": 1}, {"q": "Plastic dropper:", "o": ["heats liquids", "weighs", "transfers small quantities, disposable", "grinds"], "a": 2}, {"q": "Suppository mold is:", "o": ["conic hollowed steel/aluminum pieces held by screws", "round glass", "ceramic bowl", "paper"], "a": 0}, {"q": "Troche mold prepares:", "o": ["suppositories", "solid lozenges", "syrups", "tablets only"], "a": 1}, {"q": "Bunsen burner produces:", "o": ["single open gas flame", "electric heat", "steam", "UV"], "a": 0}, {"q": "Bunsen stand:", "o": ["ring with triple legs to hold object in flame", "measures temperature", "filters", "stirs"], "a": 0}, {"q": "Wire gauze is placed:", "o": ["under the burner", "inside the beaker", "on support ring between burner and glassware", "on balance"], "a": 2}, {"q": "Buchner funnel (porcelain) works by:", "o": ["gravity", "vacuum suction through perforated plate with moistened filter paper", "heating", "centrifugation"], "a": 1}, {"q": "Pipette pump serves as:", "o": ["heat source", "stirrer", "vacuum source for filling pipette", "balance"], "a": 2}, {"q": "Bottle brush is for:", "o": ["cleaning bottles and glassware", "filtering", "heating", "weighing"], "a": 0}, {"q": "Equal arm balance has:", "o": ["three beams", "central knife-edge and two equal pans", "enclosure", "digital display"], "a": 1}, {"q": "Triple beam balance reading error:", "o": ["+/-0.5 g", "+/-0.05 g", "+/-0.0001 g", "+/-5 g"], "a": 1}, {"q": "Largest beam of triple beam balance:", "o": ["front", "far", "middle", "all equal"], "a": 2}, {"q": "Electronic balance needs:", "o": ["draft-free vibration-free bench; re-zero before use", "water bath", "enclosure doors", "vacuum"], "a": 0}, {"q": "Analytical balance precision:", "o": ["1 g", "0.1 g", "0.1 mg or better", "0.5 g"], "a": 2}, {"q": "Analytical balance has enclosure to:", "o": ["keep it warm", "avoid dust and air currents", "lock samples", "cool samples"], "a": 1}, {"q": "Analytical balance re-zeroes to:", "o": ["0.0", "0.00", "0.0000", "1.0000"], "a": 2}, {"q": "Water bath:", "o": ["heated water container for constant temperature incubation", "cooling device", "balance", "filter"], "a": 0}, {"q": "Freezer compartment is below:", "o": ["0 C (freezing point of water)", "12 C", "25 C", "37 C"], "a": 0}, {"q": "Best tool for precise dilution/standard solutions:", "o": ["beaker", "volumetric flask", "cylinder", "watch glass"], "a": 1}, {"q": "Best tool for titration:", "o": ["round-bottom flask", "Erlenmeyer flask", "Buchner flask", "beaker"], "a": 1}, {"q": "Vacuum filtration needs:", "o": ["funnel+beaker", "Buchner funnel+Buchner flask", "watch glass", "pipette"], "a": 1}, {"q": "Best tool to measure 3 mL:", "o": ["graduated pipette", "250 mL cylinder", "beaker", "funnel"], "a": 0}, {"q": "Weigh KMnO4 on:", "o": ["filter paper", "newspaper", "watch glass", "cloth"], "a": 2}, {"q": "Which supports a beaker over a flame:", "o": ["Bunsen stand with wire gauze", "spatula", "glass rod", "dropper"], "a": 0}, {"q": "Rule for reading a liquid measure:", "o": ["hold it tilted", "keep it vertical, eye at meniscus level", "read from above", "read from below"], "a": 1}, {"q": "Splitting a volume between two measures:", "o": ["reduces error", "increases potential error", "no effect", "is required"], "a": 1}, {"q": "Choose the measure that is:", "o": ["largest", "smallest that holds the volume", "any", "graduated pipette always"], "a": 1}, {"q": "Viscous liquid is measured:", "o": ["by difference", "by weight only", "by dropper", "in a beaker only"], "a": 0}, {"q": "To measure 25 mL glycerol:", "o": ["measure 25 mL, empty", "measure 35 mL, pour off 25 mL leaving 10 mL", "measure 15 mL", "use dropper"], "a": 1}, {"q": "Graduated pipettes are used for volumes of:", "o": ["5 mL and smaller", "100 mL", "500 mL", "1 L"], "a": 0}, {"q": "If glassware breaks:", "o": ["ignore", "report immediately to instructor", "hide it", "clean quietly"], "a": 1}, {"q": "Long hair (chin-length or longer):", "o": ["tied back", "loose", "wet", "covered by phone"], "a": 0}, {"q": "Chemicals may be:", "o": ["tasted", "smelled directly", "neither tasted nor smelled", "tasted if diluted"], "a": 2}, {"q": "Safety goggles are worn when:", "o": ["heating substances", "reading", "writing", "never"], "a": 0}, {"q": "Heating a test tube:", "o": ["point at a neighbor", "look into it", "never point at anyone or look into it", "seal it"], "a": 2}, {"q": "Solids go:", "o": ["in the sink", "kept out of the sink", "in drain", "in any bin"], "a": 1}, {"q": "Glassware must not be lifted:", "o": ["below waist", "above eye level", "on table", "with both hands"], "a": 1}, {"q": "Allowed in lab:", "o": ["eating", "drinking", "mobile phones", "none of these"], "a": 3}, {"q": "Acrylic nails:", "o": ["not allowed with matches/Bunsen burners", "required", "allowed always", "irrelevant"], "a": 0}, {"q": "Unauthorized experiments:", "o": ["allowed", "must not be attempted", "for advanced students", "allowed alone"], "a": 1}, {"q": "Know location of:", "o": ["fire extinguisher, eye wash, first aid kit, safety shower", "canteen", "exit only", "library"], "a": 0}, {"q": "Before leaving:", "o": ["leave station messy", "leave station clean and in good order", "leave glassware", "lock bench"], "a": 1}, {"q": "Flame symbol:", "o": ["oxidizing", "flammable", "explosive", "corrosive"], "a": 1}, {"q": "Flame over circle:", "o": ["flammable", "oxidizing", "compressed gas", "toxic"], "a": 1}, {"q": "Exploding bomb symbol:", "o": ["explosives", "flammable", "toxic", "caution"], "a": 0}, {"q": "Gas cylinder symbol:", "o": ["oxidizing", "corrosive", "compressed gas", "toxic"], "a": 2}, {"q": "Liquid corroding hand and metal:", "o": ["toxic", "caution", "corrosive", "flammable"], "a": 2}, {"q": "Skull and crossbones:", "o": ["long-term health hazard", "toxic", "caution", "explosives"], "a": 1}, {"q": "Exclamation mark:", "o": ["toxic", "caution", "corrosive", "flammable"], "a": 1}, {"q": "Torso with starburst:", "o": ["caution", "toxic", "corrosive", "long-term health hazard"], "a": 3}, {"q": "Dead tree and fish:", "o": ["environmental hazard", "toxic", "flammable", "oxidizing"], "a": 0}, {"q": "Physical hazard category includes:", "o": ["explosives", "toxic", "caution", "long-term health hazard"], "a": 0}, {"q": "Health hazard category includes:", "o": ["flammable", "toxic", "oxidizing", "compressed gas"], "a": 1}, {"q": "Symbol for ethanol:", "o": ["flammable", "toxic", "explosive", "compressed gas"], "a": 0}, {"q": "Symbol for KMnO4 (strong oxidizing agent):", "o": ["oxidizing", "compressed gas", "flammable", "environmental"], "a": 0}]}, {"name": "Unit 2", "qs": [{"q": "Systems pharmacists must know:", "o": ["metric, apothecary, avoirdupois", "metric, imperial only", "SI only", "household only"], "a": 0}, {"q": "SI basic unit of weight:", "o": ["gram", "kilogram", "pound", "ounce"], "a": 1}, {"q": "Basic unit of volume:", "o": ["mL", "gallon", "liter", "teaspoon"], "a": 2}, {"q": "Basic unit of length:", "o": ["meter", "cm", "inch", "foot"], "a": 0}, {"q": "Metric system is based on factor of:", "o": ["12", "16", "10", "8"], "a": 2}, {"q": "1 mg equals:", "o": ["10^-3 g", "10^-6 g", "10^-9 g", "10^3 g"], "a": 0}, {"q": "1 microgram equals:", "o": ["10^-3 g", "10^-6 g", "10^-9 g", "10^-1 g"], "a": 1}, {"q": "1 nanogram equals:", "o": ["10^-6 g", "10^-3 g", "10^-9 g", "10^-12 g"], "a": 2}, {"q": "1 decigram equals:", "o": ["0.01 g", "0.1 g", "10 g", "1 g"], "a": 1}, {"q": "1 centigram equals:", "o": ["0.1 g", "0.001 g", "0.01 g", "10 g"], "a": 2}, {"q": "1 gallon = 4 quarts = 128 fl oz = :", "o": ["473.2 mL", "3785.3 mL", "29.57 mL", "1000 mL"], "a": 1}, {"q": "1 fl oz equals:", "o": ["473.2 mL", "3.7 mL", "29.57 mL", "15 mL"], "a": 2}, {"q": "Avoirdupois 1 lb = 16 oz = :", "o": ["373.2 g", "453.6 g", "31.1 g", "500 g"], "a": 1}, {"q": "Avoirdupois 1 oz equals:", "o": ["31.1 g", "453.6 g", "28.35 g", "64.8 g"], "a": 2}, {"q": "Which system is for bulk buying/selling:", "o": ["metric", "avoirdupois", "apothecary only", "none"], "a": 1}, {"q": "1 tablespoonful:", "o": ["5 mL", "30 mL", "15 mL", "120 mL"], "a": 2}, {"q": "1 teacupful:", "o": ["240 mL", "120 mL", "30 mL", "15 mL"], "a": 1}, {"q": "1 tumblerful:", "o": ["120 mL", "5 mL", "30 mL", "240 mL"], "a": 3}, {"q": "Moving from larger to smaller unit you:", "o": ["divide", "multiply by conversion factor", "add", "subtract"], "a": 1}, {"q": "154 lb to kg:", "o": ["338.8", "70", "7", "35"], "a": 1}, {"q": "5.2 L to tsp:", "o": ["104", "26", "1040", "10400"], "a": 2}, {"q": "5 kg to dg:", "o": ["5000", "50000", "500000", "500"], "a": 1}, {"q": "400 mL in L:", "o": ["4", "0.04", "0.4", "40"], "a": 2}, {"q": "2.5 g in mg:", "o": ["250", "2500", "25", "25000"], "a": 1}, {"q": "200 lb in kg:", "o": ["90.9", "440", "9.09", "45.5"], "a": 0}, {"q": "3 L in fl oz (30 mL each):", "o": ["10", "90", "1000", "100"], "a": 3}, {"q": "4 tsp in mL:", "o": ["20", "2", "45", "200"], "a": 0}, {"q": "60 mL in tbsp:", "o": ["2", "4", "12", "15"], "a": 1}, {"q": "500 mg in g:", "o": ["5", "0.05", "0.5", "50"], "a": 2}, {"q": "4 ng in ug:", "o": ["4000", "0.04", "40", "0.004"], "a": 3}, {"q": "5 fl oz in mL (30 mL each):", "o": ["150", "15", "1.5", "600"], "a": 0}, {"q": "100 mL in L:", "o": ["1", "0.01", "10", "0.1"], "a": 3}, {"q": "5 teacupfuls in mL (120 mL each):", "o": ["24", "600", "1200", "60"], "a": 1}]}, {"name": "Unit 3", "qs": [{"q": "Ratio 1:10 means:", "o": ["1 part in 10 parts", "10 parts in 1", "1 in 100", "10%"], "a": 0}, {"q": "Proportion is:", "o": ["equality of two ratios", "a percentage", "a unit", "a mixture"], "a": 0}, {"q": "% w/v means grams in:", "o": ["100 g", "100 mL of solution", "1 L", "10 mL"], "a": 1}, {"q": "% v/v means mL in:", "o": ["100 g", "100 mL of solution", "1000 mL", "10 mL"], "a": 1}, {"q": "% w/w means grams in:", "o": ["100 mL", "100 g", "1 kg", "10 g"], "a": 1}, {"q": "% w/v is used for:", "o": ["solid in liquid", "liquid in liquid", "solid in solid", "gas"], "a": 0}, {"q": "% v/v is used for:", "o": ["solids in liquids", "liquids in liquids", "semisolids", "powders"], "a": 1}, {"q": "% w/w is used for:", "o": ["solutions", "mixtures of solids or semisolids", "eye drops", "syrups only"], "a": 1}, {"q": "Diluent is:", "o": ["substance added to reduce product strength", "an active drug", "a stock solution", "a preservative"], "a": 0}, {"q": "Stock solution is:", "o": ["weak solution", "strong solution from which weaker ones are made", "sterile water", "diluent"], "a": 1}, {"q": "When diluting, the amount of active ingredient:", "o": ["increases", "remains constant", "decreases", "doubles"], "a": 1}, {"q": "Volume increases, strength:", "o": ["increases", "decreases", "stays same", "doubles"], "a": 1}, {"q": "In V1C1=V2C2, V2 is:", "o": ["initial volume", "final volume", "initial conc.", "final conc."], "a": 1}, {"q": "Factor F = :", "o": ["amount of formula / amount desired", "amount desired / amount of formula", "desired x formula", "formula - desired"], "a": 1}, {"q": "Diluting without water, using two strengths, uses:", "o": ["alligation", "titration", "filtration", "conversion"], "a": 0}, {"q": "0.1% as ratio:", "o": ["1:100", "1:10000", "1:1000", "1:10"], "a": 2}, {"q": "1:2500 as %:", "o": ["0.4", "0.04", "0.004", "4"], "a": 1}, {"q": "mL for 150 mg at 250 mg/5 mL:", "o": ["1.5", "7.5", "30", "3"], "a": 3}, {"q": "Dextrose for 4000 mL 5% w/v:", "o": ["20 g", "200 g", "2000 g", "80 g"], "a": 1}, {"q": "ZnO for 200 g 4% w/w:", "o": ["80 g", "0.8 g", "8 g", "4 g"], "a": 2}, {"q": "Phenol for 240 mL 2.5% v/v:", "o": ["6 mL", "60 mL", "0.6 mL", "9.6 mL"], "a": 0}, {"q": "F for 240 mL from 1000 mL formula:", "o": ["4.17", "0.24", "2.4", "0.024"], "a": 1}, {"q": "Calamine 80 g/1000 mL, F=0.24:", "o": ["192 g", "333 g", "19.2 g", "1.92 g"], "a": 2}, {"q": "200 mL 30% from 60% stock:", "o": ["100 mL stock+100 mL water", "50+150", "150+50", "400+200"], "a": 0}, {"q": "225 mL 60% from 75% and 30%:", "o": ["75 mL of 75%+150 mL of 30%", "150 mL of 75%+75 mL of 30%", "100+125", "112.5 each"], "a": 1}, {"q": "20 g in 500 mL is % w/v:", "o": ["4", "0.4", "10", "40"], "a": 0}, {"q": "0.9% w/v NaCl, 500 mL:", "o": ["0.45 g", "45 g", "4.5 g", "9 g"], "a": 2}, {"q": "5% glucose, 250 mL:", "o": ["12.5 g", "125 g", "1.25 g", "50 g"], "a": 0}, {"q": "1:5000 as %:", "o": ["0.2", "0.002", "0.02", "2"], "a": 2}, {"q": "0.25% as ratio:", "o": ["1:400", "1:250", "1:40", "1:4000"], "a": 0}, {"q": "125 mg per 5 mL; mg in 15 mL:", "o": ["25", "375", "625", "1875"], "a": 1}, {"q": "15% v/v alcohol, 200 mL:", "o": ["3 mL", "300 mL", "30 mL", "15 mL"], "a": 2}, {"q": "Phenobarbital 4 g/1000 mL, for 150 mL:", "o": ["6 g", "0.06 g", "26.7 g", "0.6 g"], "a": 3}, {"q": "Glycerin 450 mL/1000 mL, for 150 mL:", "o": ["3 mL", "67.5 mL", "675 mL", "300 mL"], "a": 1}, {"q": "500 mL of 20% from 80% stock, stock needed:", "o": ["125 mL", "400 mL", "100 mL", "62.5 mL"], "a": 0}, {"q": "100 mL of 70% from 95% alcohol:", "o": ["66.5 mL", "135.7 mL", "73.7 mL", "70 mL"], "a": 2}, {"q": "140 mL of 50% from 90% and 20%:", "o": ["80 mL of 90%+60 mL of 20%", "60 mL of 90%+80 mL of 20%", "70 each", "100+40"], "a": 1}, {"q": "300 mL of 40% from 70% and 10%:", "o": ["150 each", "100 of 70%+200 of 10%", "200 of 70%+100 of 10%", "75+225"], "a": 0}]}, {"name": "Unit 4", "qs": [{"q": "Most common factor affecting dose:", "o": ["sex", "age", "race", "occupation"], "a": 1}, {"q": "Birth to 1 year has greater percentage of:", "o": ["body fat", "body water", "protein", "bone"], "a": 1}, {"q": "Children 1-12 years metabolize drugs:", "o": ["more readily than adults", "slower than adults", "same", "not at all"], "a": 0}, {"q": "Children at risk of overdose because:", "o": ["immature physiological processes", "large size", "fast liver", "more albumin"], "a": 0}, {"q": "Safe pediatric dosing is by:", "o": ["body weight or BSA", "height only", "age only", "eye color"], "a": 0}, {"q": "Pediatric rule based on weight with most direct bearing:", "o": ["Young", "Clark", "Fried", "none"], "a": 1}, {"q": "Young's rule:", "o": ["age/(age+12) x adult dose", "weight/150 x adult", "months/150 x adult", "BSA/1.7 x adult"], "a": 0}, {"q": "Clark's rule uses weight in:", "o": ["kg", "pounds, divided by 150", "grams", "ounces"], "a": 1}, {"q": "Fried's rule uses:", "o": ["age in months /150", "age in years /12", "weight /150", "BSA"], "a": 0}, {"q": "BSA rule:", "o": ["BSA/1.7 x adult dose", "BSA x 1.7", "BSA/12", "BSA/150"], "a": 0}, {"q": "BSA is found from:", "o": ["nomogram using height and weight", "age only", "blood test", "dose"], "a": 0}, {"q": "Elderly: stomach acid is reduced so absorption of iron, calcium, B12 is:", "o": ["slower", "faster", "unchanged", "zero"], "a": 1}, {"q": "Elderly thinner skin fat makes transdermal patch:", "o": ["more effective", "less effective", "toxic", "unchanged"], "a": 1}, {"q": "Elderly reduced albumin: free drug (e.g. phenytoin)", "o": ["decreases", "increases, more side effects", "unchanged", "zero"], "a": 1}, {"q": "Elderly reduced liver mass: first-pass effect is:", "o": ["greater", "less (e.g. propranolol, more side effects)", "unchanged", "absent always"], "a": 1}, {"q": "Females usually require:", "o": ["larger doses", "smaller doses", "same", "double"], "a": 1}, {"q": "Compared with Caucasians, Asians usually need:", "o": ["larger doses", "smaller doses", "same", "double"], "a": 1}, {"q": "Hard-working occupations may need:", "o": ["smaller doses", "larger doses", "no dose", "same"], "a": 1}, {"q": "Habitual use leads to:", "o": ["tolerance needing larger doses", "lower doses", "no effect", "toxicity always"], "a": 0}, {"q": "Time of administration example:", "o": ["before or after meals", "drug color", "tablet size", "label"], "a": 0}, {"q": "A drug given frequently may need:", "o": ["larger dose", "smaller dose", "same dose", "double dose"], "a": 1}, {"q": "Young, adult 650 mg, age 3:", "o": ["162.5", "216.7", "130", "97.5"], "a": 2}, {"q": "Clark, adult 650 mg, 60 lb:", "o": ["130", "260", "390", "65"], "a": 1}, {"q": "Clark, adult 100 mg, 50 lb:", "o": ["33.3", "50", "66.7", "16.7"], "a": 0}, {"q": "BSA 0.67 m2, adult 40 mg:", "o": ["28.4", "15.8", "63.4", "1.6"], "a": 1}, {"q": "Amoxicillin 20 mg/kg/day q8h, 44 lb, mg per dose:", "o": ["400", "267", "133", "200"], "a": 2}, {"q": "400 mg/day at 125 mg/5 mL for 10 days:", "o": ["16 mL", "400 mL", "80 mL", "160 mL"], "a": 3}, {"q": "Young, adult 240 mg, age 4:", "o": ["60", "80", "48", "120"], "a": 0}, {"q": "Clark, adult 200 mg, 75 lb:", "o": ["50", "75", "100", "150"], "a": 2}, {"q": "Fried, adult 300 mg, 30 months:", "o": ["30", "60", "90", "10"], "a": 1}, {"q": "BSA 0.85 m2, adult 100 mg:", "o": ["85", "50", "8.5", "17"], "a": 1}, {"q": "10 mg/kg/day q6h, child 22 lb, mg per dose:", "o": ["100", "10", "50", "25"], "a": 3}, {"q": "Aspirin 650 mg adult, Young age 12:", "o": ["162.5", "650", "325", "130"], "a": 2}]}, {"name": "Experiment 1 (KMnO4)", "qs": [{"q": "KMnO4 crystals are:", "o": ["white", "purplish crystalline solid", "yellow liquid", "blue gas"], "a": 1}, {"q": "KMnO4 is a:", "o": ["reducing agent", "strong oxidizing agent with disinfectant/astringent properties", "antacid", "buffer"], "a": 1}, {"q": "KMnO4 astringent action helps:", "o": ["dry out blisters", "soften skin", "dissolve wax", "color skin"], "a": 0}, {"q": "KMnO4 use:", "o": ["infected eczema, wound cleansing, athlete's foot", "asthma", "hypertension", "diabetes"], "a": 0}, {"q": "KMnO4 crystals/concentrated solutions are:", "o": ["harmless", "caustic and can burn skin", "sweet", "inert"], "a": 1}, {"q": "KMnO4 stains skin/cloth:", "o": ["blue", "brown", "green", "red"], "a": 1}, {"q": "Clothing stains removed with:", "o": ["acetic acid", "ethanol", "salt", "water only"], "a": 0}, {"q": "Skin stains disappear within:", "o": ["48 hours", "1 hour", "1 month", "never"], "a": 0}, {"q": "Why not weigh KMnO4 on paper:", "o": ["cellulose fibers corrosively attacked", "paper is heavy", "static", "color"], "a": 0}, {"q": "KMnO4 dissolves:", "o": ["instantly", "often very slowly; keep shaking", "only in ethanol", "never"], "a": 1}, {"q": "Bottle is rinsed last with:", "o": ["tap water", "soap", "distilled water", "ethanol"], "a": 2}, {"q": "Added with graduated cylinder first:", "o": ["200 mL distilled water", "ethanol", "glycerin", "syrup"], "a": 0}, {"q": "KMnO4 label direction:", "o": ["apply topically, not on open wound", "take orally", "inject", "inhale"], "a": 0}, {"q": "KMnO4 storage:", "o": ["freezer", "room temp 15-30 C, tightly closed", "hot oven", "direct sun"], "a": 1}, {"q": "KMnO4 auxiliary labels:", "o": ["external use only, not internally, keep from children", "sterile", "do not freeze only", "shake and take"], "a": 0}, {"q": "KMnO4 1 g/1000 mL, for 600 mL:", "o": ["0.6 g", "6 g", "1 g", "2 g"], "a": 0}]}, {"name": "Experiment 2 (Gentian violet 0.1 g)", "qs": [{"q": "Co-solvent is:", "o": ["substance added to primary solvent in small amounts to increase solubility", "solute", "preservative", "diluent"], "a": 0}, {"q": "Co-solvent used in GV:", "o": ["glycerin", "ethanol", "syrup", "benzoic acid"], "a": 1}, {"q": "GV updated Rx gentian violet:", "o": ["1 g", "10 g", "0.1 g", "0.01 g"], "a": 2}, {"q": "Ethanol 90% in GV Rx:", "o": ["10 mL", "1 mL", "100 mL", "50 mL"], "a": 0}, {"q": "Updated GV strength % w/v:", "o": ["1%", "0.1%", "10%", "0.01%"], "a": 1}, {"q": "Purified water in GV Rx is:", "o": ["co-solvent", "solvent", "active", "preservative"], "a": 1}, {"q": "Gentian violet function:", "o": ["disinfectant, antibacterial, antifungal", "sweetener", "solvent", "buffer"], "a": 0}, {"q": "GV uses include:", "o": ["fungal infections incl. oral/vaginal thrush, superficial bacterial infections", "hypertension", "pain", "cough"], "a": 0}, {"q": "GV may be active against:", "o": ["MRSA", "HIV", "malaria", "TB only"], "a": 0}, {"q": "GV orally causes:", "o": ["vomiting, diarrhea, abdominal pain", "sleep", "nothing", "fever"], "a": 0}, {"q": "High GV concentration around skin folds can cause:", "o": ["necrotic skin reactions", "cooling", "healing", "itch relief"], "a": 0}, {"q": "Why not apply GV to open sores:", "o": ["permanent tattooing of skin", "cooling", "dryness", "odor"], "a": 0}, {"q": "GV procedure first step:", "o": ["dissolve GV in ethanol", "dissolve in water", "heat", "filter"], "a": 0}, {"q": "GV label warning:", "o": ["staining product for skin and clothes", "refrigerate", "shake", "sterile"], "a": 0}, {"q": "Updated GV for 300 mL:", "o": ["3 g+30 mL", "0.3 g+30 mL", "0.3 g+3 mL", "0.1 g+10 mL"], "a": 1}, {"q": "Updated GV for 500 mL:", "o": ["5 g+50 mL EtOH", "0.5 g+5 mL", "0.5 g+50 mL", "0.1 g+50 mL"], "a": 2}]}];
+
+let selCh=new Set(D.map((_,i)=>i)),selCnt=20,mode='inst',qs=[],idx=0,ans=[];
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+
+function mk(qObj){
+  const noShuf=qObj.o.some(x=>/all of the above|none of the above|none of these|both/i.test(x));
+  const pairs=qObj.o.map((t,i)=>({t,ok:i===qObj.a}));
+  if(!noShuf){
+    for(let i=pairs.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [pairs[i],pairs[j]]=[pairs[j],pairs[i]];
+    }
+  }
+  return{q:qObj.q,ch:qObj.ch,n:qObj.n||0,o:pairs.map(p=>p.t),a:pairs.findIndex(p=>p.ok)};
+}
+
+function shuf(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function pool(){
+  let p=[];
+  D.forEach((c,i)=>{if(selCh.has(i))c.qs.forEach(q=>p.push({...q,ch:c.name}))});
+  return p;
+}
+
+function renderHome(){
+  const chBox=document.getElementById('ch-chips');
+  chBox.innerHTML=D.map((c,i)=>`<button type="button" class="chip ${selCh.has(i)?'on':''}" data-i="${i}">${esc(c.name)} <span class="cnt">(${c.qs.length})</span></button>`).join('');
+  chBox.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(selCh.has(i))selCh.delete(i);else selCh.add(i);
+    renderHome();
+  });
+
+  const tot=pool().length;
+  document.getElementById('avail-lbl').textContent=`(المتاح: ${tot})`;
+  const opts=[10,20,40,0];
+  const cntBox=document.getElementById('cnt-chips');
+  cntBox.innerHTML=opts.map(v=>`<button type="button" class="chip ${selCnt===v?'on':''}" data-v="${v}">${v===0?`الكل (${tot})`:v}</button>`).join('');
+  cntBox.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{selCnt=+b.dataset.v;renderHome()});
+  document.getElementById('btn-start').disabled=tot===0;
+}
+
+document.querySelectorAll('#mode-chips .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#mode-chips .chip').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  mode=b.dataset.mode;
+});
+
+function startQuiz(customList){
+  const src=customList||shuf(pool()).slice(0,selCnt===0?pool().length:Math.min(selCnt,pool().length));
+  qs=src.map(mk);
+  ans=new Array(qs.length).fill(-1);
+  idx=0;
+  document.getElementById('scr-home').classList.add('hide');
+  document.getElementById('scr-res').classList.add('hide');
+  document.getElementById('scr-quiz').classList.remove('hide');
+  renderQ();
+}
+
+function renderQ(){
+  const cur=qs[idx],tot=qs.length,picked=ans[idx];
+  document.getElementById('q-pos').textContent=`سؤال ${idx+1} / ${tot}`;
+  const nw=document.getElementById('q-new');
+  if(cur.n)nw.classList.remove('hide');else nw.classList.add('hide');
+  document.getElementById('q-ch').textContent=cur.ch;
+  document.getElementById('prog-fill').style.width=`${((idx+1)/tot)*100}%`;
+  document.getElementById('q-txt').textContent=cur.q;
+
+  const letters=['A','B','C','D'];
+  const oBox=document.getElementById('opts');
+  oBox.innerHTML=cur.o.map((txt,i)=>{
+    let cls='opt';
+    if(picked!==-1){
+      if(mode==='inst'){
+        if(i===cur.a)cls+=' ok';
+        else if(i===picked)cls+=' err';
+      }else if(i===picked)cls+=' sel';
+    }
+    const dis=(mode==='inst'&&picked!==-1)?'disabled':'';
+    return`<button type="button" class="${cls}" data-i="${i}" ${dis}><span class="ltr">${letters[i]}</span><span>${esc(txt)}</span></button>`;
+  }).join('');
+
+  oBox.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    ans[idx]=+b.dataset.i;
+    renderQ();
+  });
+
+  document.getElementById('btn-prev').disabled=idx===0;
+  document.getElementById('btn-next').textContent=idx===tot-1?'إنهاء':'التالي';
+}
+
+document.getElementById('btn-prev').onclick=()=>{if(idx>0){idx--;renderQ()}};
+document.getElementById('btn-next').onclick=()=>{
+  if(idx<qs.length-1){idx++;renderQ()}
+  else finishQuiz();
+};
+
+function finishQuiz(){
+  document.getElementById('scr-quiz').classList.add('hide');
+  document.getElementById('scr-res').classList.remove('hide');
+  let ok=0;
+  const wrong=[];
+  qs.forEach((q,i)=>{
+    if(ans[i]===q.a)ok++;
+    else wrong.push({q,picked:ans[i]});
+  });
+  const tot=qs.length,pct=Math.round((ok/tot)*100);
+  document.getElementById('res-num').textContent=`${ok} / ${tot}`;
+  document.getElementById('res-pct').textContent=`${pct}%`;
+  document.getElementById('res-msg').textContent=pct>=85?'ممتاز 🔥':pct>=65?'منيح، كمّل مراجعة':'بدك مراجعة أكتر 💪';
+
+  const rBtn=document.getElementById('btn-retry-err');
+  if(wrong.length>0){
+    rBtn.classList.remove('hide');
+    rBtn.textContent=`أعد الأسئلة الغلط (${wrong.length})`;
+    rBtn.onclick=()=>startQuiz(wrong.map(w=>w.q));
+  }else rBtn.classList.add('hide');
+
+  const rev=document.getElementById('rev-list');
+  rev.innerHTML=wrong.map((w,i)=>`
+    <div class="rev-item">
+      <div class="rev-q">${i+1}. ${esc(w.q.q)}</div>
+      <div class="rev-a rev-bad">✗ ${w.picked===-1?'لم يتم الإجابة':esc(w.q.o[w.picked])}</div>
+      <div class="rev-a rev-good">✓ ${esc(w.q.o[w.q.a])}</div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('btn-start').onclick=()=>startQuiz();
+document.getElementById('btn-restart').onclick=()=>{
+  document.getElementById('scr-res').classList.add('hide');
+  document.getElementById('scr-home').classList.remove('hide');
+  renderHome();
+};
+
+renderHome();
+</script>
+</body>
+</html>
